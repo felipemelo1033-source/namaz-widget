@@ -349,7 +349,7 @@ let lastDateKey = new Date().toLocaleDateString('de-DE', {day:'2-digit', month:'
 
 function tickClock() {
     const now = new Date();
-    const clockEl = document.getElementById('live-clock');
+    const clockEl = document.getElementById('live-clock-text');
     if (clockEl) {
         clockEl.innerText = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
