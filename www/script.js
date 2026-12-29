@@ -389,6 +389,14 @@ function fitAyetToScreen() {
 // Bei Fenster-/Auflösungsänderung neu anpassen
 window.addEventListener('resize', () => requestAnimationFrame(fitAyetToScreen));
 
+// Die Ayet-Liste gilt für jedes Jahr: gesucht wird nur nach Tag und Monat ("29.12."),
+// das Jahr in den Schlüsseln spielt keine Rolle. Fehlt ein Tag (29. Februar), gilt der 28.02.
+function findAyet(liste, datum) {
+    const tagMonat = datum.toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit'});
+    const eintrag = tm => liste[Object.keys(liste).find(k => k.startsWith(tm))];
+    return eintrag(tagMonat) || eintrag('28.02.');
+}
+
 async function update() {
     const ayetCont = document.getElementById('ayet-container');
 
@@ -407,11 +415,11 @@ async function update() {
     try {
         const aRes = await fetch(`./data/ayetler.json?v=${Date.now()}`);
         const aData = await aRes.json();
-        const dKey = new Date().toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit', year:'numeric'});
+        const ayet = findAyet(aData, new Date());
 
-        if (aData[dKey]) {
-            document.getElementById('ayet-text').innerText = aData[dKey].text;
-            document.getElementById('ayet-quelle').innerText = aData[dKey].quelle;
+        if (ayet) {
+            document.getElementById('ayet-text').innerText = ayet.text;
+            document.getElementById('ayet-quelle').innerText = ayet.quelle;
             ayetCont.style.display = 'block'; // WICHTIG: Hier wird es sichtbar gemacht
             requestAnimationFrame(fitAyetToScreen); // langen Ayet auf eine Seite einpassen
         } else {
