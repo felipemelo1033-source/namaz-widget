@@ -1,0 +1,222 @@
+:root {
+    /* 1u = 1% der Bühnenhöhe. Ältere TV-Browser kennen min() nicht, dort gilt die Bildhöhe */
+    --u: 1vh;
+
+    /* İznik-Palette: weiße Glasur, Kobalt, Korallenrot */
+    --sir: #f3f7fb;
+    --kobalt: #0f2350;
+    --sis: #4d6088;
+    --mercan: #d9291c;
+
+    --yazi: 'Alegreya Sans', 'Segoe UI', sans-serif;
+    --baslik: 'Marcellus', 'Palatino Linotype', serif;
+}
+
+/* Bühne bleibt 16:9 und passt immer komplett ins Bild */
+@supports (width: min(1px, 1px)) {
+    :root { --u: min(1vh, 0.5625vw); }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; }
+
+body {
+    background: var(--sir);
+    color: var(--kobalt);
+    font-family: var(--yazi);
+    font-variant-numeric: lining-nums;
+    overflow: hidden;
+    cursor: none;
+}
+
+/* Glasierte Stern-Kreuz-Fliesen als Wand hinter den Bögen */
+.cini {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(transparent 38%, #000 72%);
+    mask-image: linear-gradient(transparent 38%, #000 72%);
+}
+.kabart-isik { stroke: #ffffff; stroke-width: 2.6; }
+.kabart-golge { stroke: #cbd9e7; stroke-width: 1.5; }
+.kabart-ic { stroke: #dde7f1; stroke-width: 1.2; }
+
+.sahne {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(177.78 * var(--u));
+    height: calc(100 * var(--u));
+    transform: translate(-50%, -50%);
+}
+
+/* ---------- Kopf ---------- */
+.ust {
+    position: absolute;
+    left: calc(7 * var(--u));
+    right: calc(7 * var(--u));
+    top: calc(3.6 * var(--u));
+    display: flex;
+    align-items: center;
+}
+/* Originaldatei, nur proportional skaliert */
+.atf { height: calc(14 * var(--u)); width: calc(14 * var(--u)); margin-left: calc(-2.8 * var(--u)); margin-right: calc(.4 * var(--u)); }
+.yer { flex: 1; min-width: 0; }
+#sehir {
+    font-family: var(--baslik);
+    font-weight: 400;
+    font-size: calc(var(--boy, 9) * var(--u));
+    line-height: calc(8.6 * var(--u));
+    white-space: nowrap;
+}
+.tarih {
+    margin-top: calc(1 * var(--u));
+    font-size: calc(3.9 * var(--u));
+    line-height: 1.1;
+    font-weight: 500;
+    color: var(--sis);
+}
+#hicri { margin-left: calc(3 * var(--u)); }
+.saat {
+    display: flex;
+    align-items: baseline;
+    font-size: calc(14 * var(--u));
+    line-height: 1;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+.saat small { width: 1.05em; margin-left: .2em; font-size: .45em; font-weight: 500; color: var(--sis); }
+
+/* ---------- Countdown ---------- */
+.kalan {
+    position: absolute;
+    left: calc(7 * var(--u));
+    top: calc(20.6 * var(--u));
+}
+.etiket { font-size: calc(6.6 * var(--u)); line-height: 1; color: var(--mercan); font-weight: 500; }
+.etiket strong { font-weight: 800; }
+.sayac {
+    display: flex;
+    align-items: flex-start;
+    margin: calc(1.5 * var(--u)) 0 0 calc(-.8 * var(--u));
+}
+.cift b {
+    display: flex;
+    font-size: calc(31.5 * var(--u));
+    line-height: .74;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+.cift i { display: block; width: .507em; text-align: center; font-style: normal; }
+.cift span {
+    display: block;
+    margin-top: calc(.4 * var(--u));
+    padding-left: calc(1.1 * var(--u));
+    font-size: calc(3.4 * var(--u));
+    line-height: 1.1;
+    font-weight: 500;
+    color: var(--sis);
+}
+.sayac em {
+    margin: 0 calc(1.2 * var(--u));
+    font-style: normal;
+    font-weight: 800;
+    font-size: calc(23 * var(--u));
+    line-height: calc(20.5 * var(--u));
+    color: var(--mercan);
+}
+
+/* ---------- Ayet ---------- */
+.ayet {
+    position: absolute;
+    left: calc(132.6 * var(--u));
+    right: calc(7 * var(--u));
+    top: calc(21 * var(--u));
+    height: calc(33 * var(--u));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.ayet[hidden] { display: none; }
+.ayet p { font-family: var(--baslik); font-size: calc(var(--boy, 5) * var(--u)); line-height: 1.24; text-wrap: balance; }
+.ayet cite { margin-top: calc(1.6 * var(--u)); font-style: normal; font-size: calc(3.6 * var(--u)); font-weight: 700; color: var(--mercan); }
+
+/* ---------- Die sechs Zeiten ---------- */
+.vakitler {
+    position: absolute;
+    left: calc(7 * var(--u));
+    right: calc(7 * var(--u));
+    top: calc(59.4 * var(--u));
+    height: calc(31.6 * var(--u));
+    display: flex;
+    padding: 0;
+    list-style: none;
+}
+.vakitler li {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.vakitler span { position: relative; line-height: 1; font-weight: 700; color: var(--sis); }
+.vakitler time {
+    position: relative;
+    line-height: .95;
+    font-weight: 800;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+.vakitler .simdi span, .vakitler .simdi time { color: #fff; }
+
+/* Selçuklu-Stern */
+.yildiz {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%; /* Spitze an Spitze */
+    height: auto;
+    transform: translate(-50%, -50%);
+    overflow: visible;
+    filter: drop-shadow(0 calc(.4 * var(--u)) calc(.9 * var(--u)) rgba(24, 52, 104, .2));
+}
+.vakitler .govde { fill: #fff; }
+.vakitler .ic { fill: none; stroke: #cfdceb; stroke-width: 1.1; }
+.vakitler .simdi { z-index: 1; }
+.vakitler .simdi .govde { fill: var(--mercan); }
+.vakitler .simdi .ic { stroke: #fff; stroke-opacity: .5; }
+.vakitler span { font-size: calc(4.2 * var(--u)); }
+.vakitler time { font-size: calc(7.9 * var(--u)); }
+.vakitler li { padding-top: calc(.8 * var(--u)); }
+
+/* ---------- Fuß ---------- */
+.alt {
+    position: absolute;
+    left: calc(7 * var(--u));
+    right: calc(7 * var(--u));
+    top: calc(93.9 * var(--u));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.alt p { font-size: calc(3.5 * var(--u)); line-height: 1; font-weight: 700; color: var(--sis); }
+.hak { position: relative; }
+.hak img { display: block; height: calc(3.4 * var(--u)); }
+/* steht links neben dem Logo, nie darauf */
+.hak span {
+    position: absolute;
+    right: calc(100% + 1.1 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: calc(4 * var(--u));
+    line-height: 1;
+    font-weight: 700;
+    color: var(--sis);
+}
+
+/* Solange keine Zeiten da sind (Laden, Fehler), nichts Halbfertiges zeigen */
+.yok .kalan, .yok .ayet, .yok .vakitler { visibility: hidden; }
+.hata { position: absolute; left: calc(7 * var(--u)); top: calc(40 * var(--u)); font-size: calc(4 * var(--u)); }

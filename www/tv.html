@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATF Namaz Vakitleri</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tv.css">
+</head>
+<body class="yok">
+
+<svg class="cini" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id="yildiz" width="100" height="100" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke-linejoin="round">
+        <path class="kabart-isik" transform="translate(0 1.6)" d="M100.00 50.00L85.36 64.64L85.36 85.36L64.64 85.36L50.00 100.00L35.36 85.36L14.64 85.36L14.64 64.64L0.00 50.00L14.64 35.36L14.64 14.64L35.36 14.64L50.00 0.00L64.64 14.64L85.36 14.64L85.36 35.36Z"/>
+        <path class="kabart-golge" d="M100.00 50.00L85.36 64.64L85.36 85.36L64.64 85.36L50.00 100.00L35.36 85.36L14.64 85.36L14.64 64.64L0.00 50.00L14.64 35.36L14.64 14.64L35.36 14.64L50.00 0.00L64.64 14.64L85.36 14.64L85.36 35.36Z"/>
+        <path class="kabart-ic" d="M83.00 50.00L73.33 59.67L73.33 73.33L59.67 73.33L50.00 83.00L40.33 73.33L26.67 73.33L26.67 59.67L17.00 50.00L26.67 40.33L26.67 26.67L40.33 26.67L50.00 17.00L59.67 26.67L73.33 26.67L73.33 40.33Z"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#yildiz)"/>
+</svg>
+
+<main class="sahne">
+  <header class="ust">
+    <img class="atf" src="atf-icon.png" alt="ATF">
+    <div class="yer">
+      <h1 id="sehir">&nbsp;</h1>
+      <p class="tarih"><span id="miladi"></span><span id="hicri"></span></p>
+    </div>
+    <p class="saat" aria-label="Saat"><span id="saat-sd"></span><small id="saat-sn"></small></p>
+  </header>
+
+  <section class="kalan">
+    <p class="etiket"><strong id="sonraki"></strong> vaktine</p>
+    <div class="sayac" id="sayac">
+      <div class="cift"><b><i></i><i></i></b><span>saat</span></div>
+      <em>:</em>
+      <div class="cift"><b><i></i><i></i></b><span>dakika</span></div>
+      <em>:</em>
+      <div class="cift"><b><i></i><i></i></b><span>saniye</span></div>
+    </div>
+  </section>
+
+  <blockquote class="ayet" id="ayet"><p id="ayet-metin"></p><cite id="ayet-kaynak"></cite></blockquote>
+
+  <ol class="vakitler" id="vakitler"></ol>
+
+  <footer class="alt">
+    <p>Biz büyük bir aileyiz!</p>
+    <div class="hak"><span>&copy;</span><img src="logo_oben.svg" alt="Türk Federasyon"></div>
+  </footer>
+
+  <p class="hata" id="hata" hidden></p>
+</main>
+
+
+<script src="tv.js"></script>
+</body>
+</html>
