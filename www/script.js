@@ -397,9 +397,25 @@ function findAyet(liste, datum) {
     return eintrag(tagMonat) || eintrag('28.02.');
 }
 
-async function update() {
+// hicriTag = "Tag.Monat" im Hicri-Kalender, z.B. "1.9" für den 1. Ramazan. Texte zu Ramazan,
+// Bayram, Arefe, Hicri Yılbaşı und Aşure hängen daran und haben Vorrang vor der normalen Liste.
+async function renderAyet(hicriTag) {
     const ayetCont = document.getElementById('ayet-container');
+    const laden = datei => fetch(`./data/${datei}?v=${Date.now()}`).then(res => res.json());
+    try {
+        const hicriListe = await laden('ayetler_hicri.json').catch(() => ({}));
+        const ayet = hicriListe[hicriTag] || findAyet(await laden('ayetler.json'), new Date());
+        document.getElementById('ayet-text').innerText = ayet.text;
+        document.getElementById('ayet-quelle').innerText = ayet.quelle;
+        ayetCont.style.display = 'block'; // WICHTIG: Hier wird es sichtbar gemacht
+        requestAnimationFrame(fitAyetToScreen); // langen Ayet auf eine Seite einpassen
+    } catch(e) {
+        console.error("Ayet yüklenemedi:", e);
+        ayetCont.style.display = 'none';
+    }
+}
 
+async function update() {
     if (urlParams.has('admin')) {
         // Blendet die Dropdown-Menüs aus
         if (document.getElementById('picker-area')) {
@@ -411,26 +427,7 @@ async function update() {
         }
     }
 
-    // Ayet laden
-    try {
-        const aRes = await fetch(`./data/ayetler.json?v=${Date.now()}`);
-        const aData = await aRes.json();
-        const ayet = findAyet(aData, new Date());
-
-        if (ayet) {
-            document.getElementById('ayet-text').innerText = ayet.text;
-            document.getElementById('ayet-quelle').innerText = ayet.quelle;
-            ayetCont.style.display = 'block'; // WICHTIG: Hier wird es sichtbar gemacht
-            requestAnimationFrame(fitAyetToScreen); // langen Ayet auf eine Seite einpassen
-        } else {
-            ayetCont.style.display = 'none'; // Verstecken, wenn kein Ayet da ist
-        }
-    } catch(e) {
-        console.error("Ayet yüklenemedi:", e);
-        ayetCont.style.display = 'none';
-    }
-
-    if (!currentCityId) return;
+    if (!currentCityId) { await renderAyet(); return; }
 
     // LocalStorage Speicherung (nicht bei fest vorgegebener TV-URL)
     if (!urlParams.get('city')) {
@@ -445,6 +442,7 @@ async function update() {
     document.getElementById('main-widget').style.opacity = "1";
     document.getElementById('city-title').innerText = formatCityName(currentCityName || '');
 
+    let hicriTag;
     try {
         const res = await fetch(`${EZAN_BASE}vakitler/${currentCityId}.json`);
         const json = await res.json();
@@ -453,12 +451,14 @@ async function update() {
         days.forEach(d => {
             cityAll[d.gregorianDateShort] = {
                 hicri: d.hijriDateLong,
+                hicriTag: (d.hijriDateShort || '').split('.').slice(0, 2).join('.'),
                 vakitler: [d.fajr, d.sunrise, d.dhuhr, d.asr, d.maghrib, d.isha]
             };
         });
 
         const dKey = new Date().toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit', year:'numeric'});
         if (cityAll[dKey]) {
+            hicriTag = cityAll[dKey].hicriTag;
             document.getElementById('hicri-tarih').innerText = cityAll[dKey].hicri;
             renderTimes(cityAll[dKey].vakitler, cityAll);
             renderWeekly(cityAll, currentCityName);
@@ -466,6 +466,7 @@ async function update() {
     } catch(e) {
         console.error("Vakitler yüklenemedi:", e);
     }
+    await renderAyet(hicriTag);
 }
 
 function renderTimes(times, cityAll) {
